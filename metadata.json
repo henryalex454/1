@@ -1,0 +1,6 @@
+{
+  "name": "Mobile3DRecon Studio",
+  "description": "Interactive computer-vision laboratory and high-thinking AI development assistant for monocular dense 3D reconstruction and SLAM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

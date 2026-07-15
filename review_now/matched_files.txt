@@ -1,0 +1,11 @@
+===== matched critical files =====
+app\src\main\cpp\mesh\marching_cubes.h
+app\src\main\cpp\mesh\marching_cubes.cpp
+app\src\main\cpp\volume\tsdf.h
+app\src\main\cpp\volume\tsdf.cpp
+app\src\main\cpp\core\native_tests.cpp
+app\src\main\cpp\CMakeLists.txt
+app\src\main\java\com\example\camera\CameraXPipeline.kt
+app\src\main\AndroidManifest.xml
+app\build.gradle.kts
+build.gradle.kts

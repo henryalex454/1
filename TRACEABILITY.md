@@ -1,0 +1,15 @@
+# Traceability Matrix (Educational Simulators & Native Reconstruction Framework)
+
+This document maps our Kotlin-based Educational CV Laboratory concept implementations to their academic references, alongside our native framework physical tracks.
+
+| Reference ID | Core Algorithm | Academic Citation | Location in Paper | Kotlin/C++ Source Implementation | Verification / Simulation Level |
+|---|---|---|---|---|---|
+| **REF-CENSUS** | Census Transform | Zabih & Woodfill, 1994 | Section 3, Eq. 1 | `CensusTransform` (Kotlin) & `recon::matching::compute_census_scalar/neon` (C++) | **Educational**: Pixel-grid input demonstrator. **Native Framework**: High-fidelity scalar and ARM64 NEON bit-identical SIMD implementations: `COMPLETE, LOCALLY VERIFIED via native_tests.cpp`. Performance profiling on physical device is `PENDING`. |
+| **REF-SGM** | Semi-Global Matching | Hirschmüller, 2008 | Section IV, Eq. 12, 13 | `SemiGlobalMatching.compute1DSgm` (Kotlin) & `recon::matching::run_sgm_aggregation/compute_disparity_map` (C++) | **Educational**: Simplified 1D SGM path-cost recurrence. **Native Framework**: Full 8-direction cost aggregation with penalty optimization, Winner-Take-All selection, subpixel quadratic interpolation, and zero-allocation memory pooling: `COMPLETE, LOCALLY VERIFIED via native_tests.cpp`. |
+| **REF-TSDF** | Voxel Fusion SDF | Newcombe et al., 2011 | Section 3.2, Eq. 1, 2 | `TsdfFusion.fuseVoxel` | **Educational**: KinectFusion-inspired 2D projective 5x5 TSDF update demonstrator. Real-time camera-pose & depth-map TSDF fusion is **NOT STARTED**. |
+| **REF-MC** | Marching Cubes Triangles | Lorensen & Cline, 1987 | Section 4, Case Indexing | `MarchingCubes.triangulateCube` | **Educational**: Single-cell Marching Cubes interpolation and triangle-generation demonstrator. Global mesh extraction, vertex caches, and inter-block consistency are **NOT STARTED**. |
+| **REF-NDK-RECON** | C++20 Reconstruction Engine Framework | JNI & Android NDK | PHASE-00 Setup | `/app/src/main/cpp/native_recon.cpp` | **Native Framework**: Dynamic library loaded. Concept verification via JNI version string return checks. |
+| **REF-SLAM-ADAPTER** | Monocular ORB-SLAM3 Adapter | Campos et al., 2021 | Section III, Monocular SLAM | `/app/src/main/cpp/slam/orb_slam3_adapter.h` | **Adapter skeleton and content-based simulation mode**: `IMPLEMENTED, LOCALLY VERIFIED via native_tests.cpp`. **Real ORB-SLAM3 build/link and TrackMonocular() integration**: `PENDING (NOT YET VERIFIED)`. *Note: The current luma-gradient motion estimation is a simulation/testing harness. It MUST NOT be described as real SLAM or as a full ORB-SLAM3 integration; real ORB-SLAM3 tracking will be implemented later when the library is built, linked, and called.* |
+| **REF-KEYFRAME-MANAGER** | Keyframe Management & Reference Selection | Klein & Murray, 2007 | Section 3.1, Keyframe Selection | `/app/src/main/cpp/slam/keyframe_manager.h` | **KeyframeManager core and deterministic scoring**: `IMPLEMENTED, LOCALLY VERIFIED via native_tests.cpp`. **Integration with CameraX pipeline and Kotlin UI bindings**: `PENDING (NOT YET STARTED)`. |
+
+
